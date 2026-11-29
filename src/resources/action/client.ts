@@ -57,13 +57,16 @@ export type ActionUpdate = Partial<ActionCreate> & { deleted?: boolean };
 
 type ActionBody = components["schemas"]["Action"];
 type PatchedActionBody = components["schemas"]["PatchedAction"];
-type GeneratedPaginatedActionList = components["schemas"]["PaginatedActionList"];
+type GeneratedPaginatedActionList = components["schemas"]["ActionListResponse"];
 
 function paginatedFrom(raw: GeneratedPaginatedActionList): Paginated<unknown> {
+  // ActionListResponse no longer documents next/previous; read them loosely so
+  // pagination keeps following them if the server still sends them.
+  const links = raw as { next?: string | null; previous?: string | null };
   return {
     count: raw.count,
-    next: raw.next ?? null,
-    previous: raw.previous ?? null,
+    next: links.next ?? null,
+    previous: links.previous ?? null,
     results: raw.results ?? [],
   };
 }
