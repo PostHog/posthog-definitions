@@ -23,7 +23,7 @@ export const ServerExperimentSchema = z
     conclusion_comment: z.string().nullable().optional(),
     holdout_id: z.number().nullable().optional(),
     saved_metrics: z.array(z.unknown()).default([]),
-    status: z.enum(["draft", "running", "paused", "stopped"]).optional(),
+    status: z.enum(["draft", "running", "paused", "exposure_frozen", "stopped"]).optional(),
     feature_flag: z
       .object({ id: z.number(), key: z.string(), active: z.boolean() })
       .loose()
@@ -54,9 +54,9 @@ export type ExperimentCreate = {
 
 export type ExperimentUpdate = Partial<Omit<ExperimentCreate, "feature_flag_key">>;
 
-type ExperimentBody = components["schemas"]["Experiment"];
-type PatchedBody = components["schemas"]["PatchedExperiment"];
-type GeneratedPaginatedList = components["schemas"]["PaginatedExperimentList"];
+type ExperimentBody = components["schemas"]["ExperimentWrite"];
+type PatchedBody = components["schemas"]["PatchedExperimentWrite"];
+type GeneratedPaginatedList = components["schemas"]["PaginatedExperimentBasicList"];
 
 function paginatedFrom(raw: GeneratedPaginatedList): Paginated<unknown> {
   return {
