@@ -73,6 +73,8 @@ function desiredLifecycle(spec: Experiment): ExperimentLifecycle {
 
 function currentLifecycle(server: ServerExperiment): ExperimentLifecycle {
   // The server returns `status` as the computed lifecycle; we trust it.
+  // `exposure_frozen` is still running, just with enrollment frozen.
+  if (server.status === "exposure_frozen") return "running";
   return server.status ?? "draft";
 }
 
