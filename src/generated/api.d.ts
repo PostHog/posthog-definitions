@@ -2074,6 +2074,11 @@ export interface components {
              */
             panes: components["schemas"]["BIPaneSettings"] | null;
             /**
+             * @description Initial state of row and column groups, including on dashboard tiles. Unset means expanded.
+             * @default null
+             */
+            pivotInitialState: components["schemas"]["PivotInitialState"] | null;
+            /**
              * @description Executable catalog query snapshot. Dates and grouping belong to the definition, not the shelves.
              * @default null
              */
@@ -3080,6 +3085,12 @@ export interface components {
              * @default null
              */
             showAnnotations: boolean | null;
+            /**
+             * Showlastpointasincomplete
+             * @description Dashes each line and area series into its last point, for a last row whose period is still in progress.
+             * @default null
+             */
+            showLastPointAsIncomplete: boolean | null;
             /**
              * Showlegend
              * @default null
@@ -11194,10 +11205,22 @@ export interface components {
              * @default null
              */
             formatCsvAllowDoubleQuotes: boolean | null;
+            /**
+             * Ignoreunreadcolumnskipindexes
+             * @description On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change.
+             * @default null
+             */
+            ignoreUnreadColumnSkipIndexes: boolean | null;
             /** @default null */
             inCohortVia: components["schemas"]["InCohortVia"] | null;
             /** @default null */
             inlineCohortCalculation: components["schemas"]["InlineCohortCalculation"] | null;
+            /**
+             * Keepbotclassificationoutofprewhere
+             * @description Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep.
+             * @default null
+             */
+            keepBotClassificationOutOfPrewhere: boolean | null;
             /** @default null */
             materializationMode: components["schemas"]["MaterializationMode"] | null;
             /**
@@ -15871,6 +15894,11 @@ export interface components {
              */
             valueDisplay: components["schemas"]["ValueDisplay"] | null;
         };
+        /**
+         * PivotInitialState
+         * @enum {string}
+         */
+        PivotInitialState: "expanded" | "collapsed";
         /** Population */
         Population: {
             /** Both */
