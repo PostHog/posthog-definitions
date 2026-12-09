@@ -57,7 +57,11 @@ export type ActionUpdate = Partial<ActionCreate> & { deleted?: boolean };
 
 type ActionBody = components["schemas"]["Action"];
 type PatchedActionBody = components["schemas"]["PatchedAction"];
-type GeneratedPaginatedActionList = components["schemas"]["PaginatedActionList"];
+// `ActionListResponse` only declares `count`/`results`; follow `next` if the server still sends it.
+type GeneratedPaginatedActionList = components["schemas"]["ActionListResponse"] & {
+  next?: string | null;
+  previous?: string | null;
+};
 
 function paginatedFrom(raw: GeneratedPaginatedActionList): Paginated<unknown> {
   return {
@@ -75,8 +79,8 @@ export async function listManagedActions(
   const api = createApiClient(config, { verbose: options.verbose });
   const { data } = await api.GET("/api/projects/{project_id}/actions/", {
     params: {
+      // Per the spec, omitting `limit` returns every action in one response.
       path: { project_id: config.projectId },
-      query: { limit: 100 },
     },
   });
   const firstPage = paginatedFrom(data!);
