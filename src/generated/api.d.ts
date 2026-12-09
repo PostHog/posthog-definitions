@@ -4171,6 +4171,8 @@ export interface components {
              * @default false
              */
             delete_insights: boolean;
+            /** @description IDs of insights this delete or restore left unchanged because you can't edit them. Empty otherwise. */
+            readonly skipped_insights: number[];
             /** create in folder */
             _create_in_folder?: string;
         };
