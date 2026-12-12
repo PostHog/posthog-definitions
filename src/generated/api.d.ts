@@ -4358,6 +4358,15 @@ export interface components {
              *     * `cheeky-hog` - Cheeky hog
              */
             badge?: components["schemas"]["DashboardTileBadgeEnum"] | components["schemas"]["NullEnum"];
+            /**
+             * @description Accent color of an insight tile, shown as a strip before its title. Other tile types do not show it. Null removes the color. A tile read back with white has no color.
+             *
+             *     * `black` - Black
+             *     * `blue` - Blue
+             *     * `green` - Green
+             *     * `purple` - Purple
+             */
+            color?: components["schemas"]["DashboardTileColorEnum"] | components["schemas"]["NullEnum"];
             /** @description Nested widget row updates. */
             widget?: components["schemas"]["DashboardPatchWidgetOpenApi"];
         };
@@ -4404,6 +4413,14 @@ export interface components {
             /** @description Whether the tile was removed from the dashboard. */
             deleted?: boolean | null;
         };
+        /**
+         * @description * `black` - Black
+         *     * `blue` - Blue
+         *     * `green` - Green
+         *     * `purple` - Purple
+         * @enum {string}
+         */
+        DashboardTileColorEnum: "black" | "blue" | "green" | "purple";
         DashboardTileGroup: {
             /** @description Heading for the group. When it is blank or omitted, the heading shows the number of tiles. */
             title?: string;
@@ -9545,11 +9562,12 @@ export interface components {
             /** @description Property key used in this feature flag condition. */
             key: string;
             /**
-             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties.
+             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type.
              *
              *     * `cohort` - cohort
              *     * `person` - person
              *     * `group` - group
+             *     * `account_custom_property` - account_custom_property
              */
             type?: components["schemas"]["PropertyGroupTypeEnum"];
             /** @description Resolved cohort name for cohort-type filters. */
@@ -9571,11 +9589,12 @@ export interface components {
             /** @description Property key used in this feature flag condition. */
             key: string;
             /**
-             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties.
+             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type.
              *
              *     * `cohort` - cohort
              *     * `person` - person
              *     * `group` - group
+             *     * `account_custom_property` - account_custom_property
              */
             type?: components["schemas"]["PropertyGroupTypeEnum"];
             /** @description Resolved cohort name for cohort-type filters. */
@@ -9628,11 +9647,12 @@ export interface components {
             /** @description Property key used in this feature flag condition. */
             key: string;
             /**
-             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties.
+             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type.
              *
              *     * `cohort` - cohort
              *     * `person` - person
              *     * `group` - group
+             *     * `account_custom_property` - account_custom_property
              */
             type?: components["schemas"]["PropertyGroupTypeEnum"];
             /** @description Resolved cohort name for cohort-type filters. */
@@ -9683,11 +9703,12 @@ export interface components {
             /** @description Property key used in this feature flag condition. */
             key: string;
             /**
-             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties.
+             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type.
              *
              *     * `cohort` - cohort
              *     * `person` - person
              *     * `group` - group
+             *     * `account_custom_property` - account_custom_property
              */
             type?: components["schemas"]["PropertyGroupTypeEnum"];
             /** @description Resolved cohort name for cohort-type filters. */
@@ -9715,11 +9736,12 @@ export interface components {
             /** @description Property key used in this feature flag condition. */
             key: string;
             /**
-             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties.
+             * @description Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type.
              *
              *     * `cohort` - cohort
              *     * `person` - person
              *     * `group` - group
+             *     * `account_custom_property` - account_custom_property
              */
             type?: components["schemas"]["PropertyGroupTypeEnum"];
             /** @description Resolved cohort name for cohort-type filters. */
@@ -16862,9 +16884,10 @@ export interface components {
          * @description * `cohort` - cohort
          *     * `person` - person
          *     * `group` - group
+         *     * `account_custom_property` - account_custom_property
          * @enum {string}
          */
-        PropertyGroupTypeEnum: "cohort" | "person" | "group";
+        PropertyGroupTypeEnum: "cohort" | "person" | "group" | "account_custom_property";
         /**
          * PropertyGroupsMode
          * @enum {string}
