@@ -36,7 +36,7 @@ export type DashboardUpdate = Partial<DashboardCreate>;
 type GeneratedDashboard = components["schemas"]["Dashboard"];
 type GeneratedDashboardBasic = components["schemas"]["DashboardBasic"];
 type DashboardBody = components["schemas"]["Dashboard"];
-type PatchedDashboardBody = components["schemas"]["PatchedDashboard"];
+type PatchedDashboardBody = components["schemas"]["PatchedPatchedDashboardOpenApi"];
 
 /**
  * Narrow PostHog's wide `Dashboard`/`DashboardBasic` response shape down to
@@ -53,7 +53,8 @@ function toServerDashboard(raw: GeneratedDashboard | GeneratedDashboardBasic): S
     description: raw.description ?? null,
     pinned: raw.pinned,
     tags: (raw.tags ?? []).filter((t): t is string => typeof t === "string"),
-    restriction_level: raw.restriction_level,
+    // Dropped from the OpenAPI `Dashboard` shape; the server still returns it.
+    restriction_level: "restriction_level" in raw ? (raw.restriction_level as number) : undefined,
     creation_mode: raw.creation_mode,
     deleted: raw.deleted,
     tiles,
@@ -136,17 +137,17 @@ export async function updateDashboard(
   const api = createApiClient(config, { verbose: options.verbose });
   const { data } = await api.PATCH("/api/projects/{project_id}/dashboards/{id}/", {
     params: { path: { project_id: config.projectId, id } },
-    // PatchedDashboard marks `tiles` (which the API accepts) as readonly and
-    // `delete_insights` as required — both upstream schema bugs. Cast just
-    // `tiles` and pass the schema-required `delete_insights: false` (the
-    // default the server applies for non-delete PATCHes anyway).
+    // The PATCH schema marks `tiles` (which the API accepts) as readonly,
+    // `delete_insights` as required, and omits `restriction_level` — all
+    // upstream schema gaps. Cast the body and pass the schema-required
+    // `delete_insights: false` (the default the server applies for
+    // non-delete PATCHes anyway).
     body: {
       ...payload,
       description: payload.description ?? undefined,
-      restriction_level: payload.restriction_level as PatchedDashboardBody["restriction_level"],
       tiles: payload.tiles as PatchedDashboardBody["tiles"],
       delete_insights: false,
-    },
+    } as PatchedDashboardBody,
   });
   return toServerDashboard(data!);
 }
@@ -159,6 +160,7 @@ export async function deleteDashboard(
   const api = createApiClient(config, { verbose: options.verbose });
   await api.PATCH("/api/projects/{project_id}/dashboards/{id}/", {
     params: { path: { project_id: config.projectId, id } },
-    body: { deleted: true, delete_insights: false },
+    // `deleted` is accepted by the API but missing from the PATCH schema.
+    body: { deleted: true, delete_insights: false } as PatchedDashboardBody,
   });
 }
