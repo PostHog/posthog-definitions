@@ -36,7 +36,9 @@ export type DashboardUpdate = Partial<DashboardCreate>;
 type GeneratedDashboard = components["schemas"]["Dashboard"];
 type GeneratedDashboardBasic = components["schemas"]["DashboardBasic"];
 type DashboardBody = components["schemas"]["Dashboard"];
-type PatchedDashboardBody = components["schemas"]["PatchedDashboard"];
+type PatchedDashboardBody = components["schemas"]["PatchedPatchedDashboardOpenApi"] & {
+  restriction_level?: number;
+};
 
 /**
  * Narrow PostHog's wide `Dashboard`/`DashboardBasic` response shape down to
@@ -53,7 +55,7 @@ function toServerDashboard(raw: GeneratedDashboard | GeneratedDashboardBasic): S
     description: raw.description ?? null,
     pinned: raw.pinned,
     tags: (raw.tags ?? []).filter((t): t is string => typeof t === "string"),
-    restriction_level: raw.restriction_level,
+    restriction_level: (raw as { restriction_level?: number }).restriction_level,
     creation_mode: raw.creation_mode,
     deleted: raw.deleted,
     tiles,
